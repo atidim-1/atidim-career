@@ -1,4 +1,4 @@
-<index.html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -457,8 +457,8 @@
 
   /* Tips list */
   .tips-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
-  .tips-list li { display: flex; align-items: flex-start; gap: 0.7rem; color: #4A6A78; font-size: 0.93rem; line-height: 1.55; }
-  .tips-list li::before { content: '→'; color: var(--cyan-mid); font-weight: 700; flex-shrink: 0; }
+  .tips-list li { display: block; position: relative; padding-inline-start: 1.7rem; color: #4A6A78; font-size: 0.93rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .tips-list li::before { content: '→'; position: absolute; inset-inline-start: 0; top: 0; color: var(--cyan-mid); font-weight: 700; }
 
   /* Links grid */
   .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.9rem; margin-bottom: 2rem; }
@@ -882,7 +882,8 @@
     .data-table th, .data-table td { padding: 0.5rem 0.6rem; }
 
     /* Links grid */
-    .links-grid { grid-template-columns: 1fr 1fr; }
+    .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .link-card { min-width: 0; overflow-wrap: anywhere; padding: 0.9rem; }
 
     /* Closing */
     .closing-inner { padding: 0 1rem; }
@@ -895,6 +896,7 @@
     html, body { overflow-x: hidden; max-width: 100vw; }
     * { box-sizing: border-box; }
   }
+  @media (max-width: 340px) { .links-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1054,7 +1056,7 @@
       </div>
       <p class="practice-prompt">
         כתבו <strong>2–3 משפטים</strong> שמסבירים <strong>למה לדעתכם כדאי לכם אישית</strong> לשלב עבודה בזמן הלימודים — מה אתם מקווים להשיג?
-        <br><span style="font-size:0.82rem; opacity:0.6">(אין תשובה נכונה — Claude יתן לכם משוב אישי)</span>
+        <br><span style="font-size:0.82rem; opacity:0.6">(אין תשובה נכונה — תקבלו משוב מיידי)</span>
       </p>
       <textarea class="practice-textarea" id="prac1-input" placeholder="לדוגמה: אני לומד מדעי המחשב ורוצה להתחיל לעבוד כי..."></textarea>
       <div class="practice-footer">
@@ -1064,7 +1066,7 @@
       <div class="ai-response" id="prac1-response"></div>
     </div>
   </div>
-</section> -->
+</section>
 <section class="content-section" id="ch2">
   <div class="section-inner">
     <div class="ch-header fade-in">
@@ -1242,6 +1244,14 @@
       <div class="step" onclick="toggleStep(this)">
         <div class="step-num">3</div>
         <div class="step-body">
+          <div class="step-title">לפני כל הגשה — בדקו מול ליאן</div>
+          <div class="step-desc">שלחו לליאן את שם החברה והתפקיד ושאלו: <strong>יש בוגר או סטודנט של עתידים שעובד שם?</strong> הגשה דרך מישהו מבפנים (המלצה) משנה את הסיכוי להיענות. רק אחרי התשובה לוחצים "הגש".</div>
+        </div>
+        <div class="step-check"></div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">4</div>
+        <div class="step-body">
           <div class="step-title">עקבו עם לוח Google Sheets</div>
           <div class="step-desc">ניהול מסודר של כל ההגשות הוא קריטי — ראו עמודות חובה בטבלה למטה.</div>
         </div>
@@ -1281,6 +1291,80 @@
       </table>
     </div>
 
+
+    <h3 style="font-size:1.05rem;font-weight:700;color:#02171E;margin:2.2rem 0 0.6rem;" class="fade-in">🤖 בונים סוכן אישי שמחפש משרות בשבילכם</h3>
+    <p class="fade-in" style="font-size:0.92rem;color:#4A6A78;line-height:1.65;margin-bottom:1rem;">במקום לחפש כל יום ידנית בכל האתרים, אתם נותנים לכלי AI את הפרופיל והדרישות שלכם, והוא בודק בשבילכם כל בוקר ומחזיר רק משרות שמתאימות. הסוכן <strong>מחפש ומסנן בלבד</strong> — ההגשה, ההתאמה של הקו״ח והבדיקה מול ליאן נשארים אצלכם.</p>
+
+    <div class="steps fade-in">
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">כתבו את הפרומפט האישי שלכם</div>
+          <div class="step-desc">העתיקו את התבנית למטה, והחליפו את מה שבסוגריים בפרטים שלכם. ככל שתהיו ספציפיים יותר, התוצאות יהיו מדויקות יותר.</div>
+        </div>
+        <div class="step-check"></div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">הריצו פעם אחת ידנית ובדקו</div>
+          <div class="step-desc">האם המשרות באמת מתאימות? האם הלינקים עובדים? אם לא — תקנו את הפרומפט ("תסנן החוצה משרות סניור", "הוסף חברות סטארטאפ").</div>
+        </div>
+        <div class="step-check"></div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">תזמנו שירוץ לבד</div>
+          <div class="step-desc">בקשו מהכלי להריץ את הפרומפט כל בוקר (ראו לפי פלטפורמה למטה), והעבירו משרות מעניינות ללוח המעקב.</div>
+        </div>
+        <div class="step-check"></div>
+      </div>
+    </div>
+
+    <div style="background:#F3F9FC;border:1.5px solid rgba(0,93,127,0.25);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.3rem;" class="fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.6rem;">
+        <strong style="color:#005D7F;font-size:0.92rem;">תבנית פרומפט לסוכן משרות</strong>
+        <button type="button" onclick="copyAgentPrompt(this)" style="background:#01B9FF;color:#02171E;border:0;border-radius:8px;padding:0.4rem 0.9rem;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:inherit;">העתקה</button>
+      </div>
+      <pre id="agent-prompt" dir="rtl" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:inherit;font-size:0.86rem;line-height:1.7;color:#1F3A47;">אתה סוכן חיפוש משרות אישי עבורי.
+
+הפרופיל שלי:
+- לומד/ת: [תואר, שנה, מוסד]
+- טכנולוגיות: [למשל React, Python, Node.js]
+- תפקיד מבוקש: [משרת סטודנט / Junior, פרונטאנד / בקאנד / דאטה...]
+- היקף: [משרה חלקית, 2-3 ימים בשבוע, תואם לימודים]
+- אזור: [תל אביב / חיפה / היברידי / עבודה מרחוק]
+- חברות שמעניינות אותי: [שמות]
+- לא מעניין אותי: [למשל משרות סניור, תפקידי QA ידני]
+
+המשימה:
+1. חפש באינטרנט משרות פתוחות מהשבוע האחרון ב-LinkedIn Jobs, Indeed, AllJobs, Drushim, ובאתרי הקריירה של החברות שציינתי.
+2. החזר עד 10 משרות מתאימות בטבלה: שם משרה, חברה, מיקום, תאריך פרסום, לינק ישיר להגשה, 2 סיבות להתאמה, ודרישה אחת שחסרה לי.
+3. אל תמציא משרות. אם אין לינק ישיר שאפשר לאמת, כתוב זאת.
+4. בסוף: הצע לי מילת מפתח חדשה אחת לחיפוש.</pre>
+    </div>
+
+    <h3 style="font-size:0.98rem;font-weight:700;color:#02171E;margin:1.2rem 0 0.8rem;" class="fade-in">איך מתזמנים — לפי פלטפורמה</h3>
+    <div style="overflow-x:auto;" class="fade-in">
+      <table class="data-table">
+        <thead><tr><th>פלטפורמה</th><th>איך מפעילים</th><th>טיפ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Claude</strong></td><td>הדביקו את הפרומפט וכתבו: "תריץ את זה כל בוקר ב-8:00". אפשר להגדיר זאת כמשימה מתוזמנת (Scheduled task).</td><td>הפעילו חיפוש ברשת. ב-Projects אפשר לשמור את הפרופיל ולעדכן אותו.</td></tr>
+          <tr><td><strong>ChatGPT</strong></td><td>הדביקו את הפרומפט וכתבו: "תריץ את זה כל בוקר". זה נשמר כמשימה מתוזמנת (Tasks).</td><td>מומלץ לשמור את הפרופיל ב-Custom Instructions או ב-Project.</td></tr>
+          <tr><td><strong>Gemini</strong></td><td>הדביקו את הפרומפט וכתבו: "תריץ את זה כל בוקר". תזמון נעשה דרך Scheduled actions.</td><td>אפשר לשמור את הפרופיל כ-Gem ולהשתמש בו שוב.</td></tr>
+          <tr><td><strong>Manus</strong></td><td>הדביקו את הפרומפט כמשימה והגדירו שתחזור על עצמה (Scheduled task).</td><td>מתאים כשרוצים שיפתח את האתרים בעצמו וידפדף.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fade-in" style="font-size:0.78rem;color:#5A7A87;margin:0.6rem 0 1.2rem;line-height:1.5;">זמינות התזמון ושמות התפריטים תלויים בתוכנית שיש לכם בכל כלי ומשתנים מדי פעם. אם אין תזמון — אפשר פשוט להדביק את אותו פרומפט כל בוקר.</p>
+
+    <ul class="tips-list fade-in">
+      <li><strong>בדקו כל לינק</strong> לפני שמגישים. סוכנים לפעמים מחזירים משרה שנסגרה או לא קיימת.</li>
+      <li><strong>אל תמסרו פרטים אישיים</strong> כמו ת״ז, כתובת מלאה או סיסמאות. הפרופיל המקצועי מספיק.</li>
+      <li><strong>מצאתם משרה? בדקו מול ליאן</strong> אם יש בוגר או סטודנט של עתידים בחברה, לפני שמגישים.</li>
+    </ul>
+
     <!-- PRACTICE CH3 -->
     <div class="practice-section fade-in">
       <div class="practice-header">
@@ -1299,7 +1383,7 @@
       <div class="ai-response" id="prac3-response"></div>
     </div>
   </div>
-</section> -->
+</section>
 <section class="content-section" id="ch4">
   <div class="section-inner">
     <div class="ch-header fade-in">
@@ -1395,7 +1479,7 @@
       <div class="ai-response" id="prac4-response"></div>
     </div>
   </div>
-</section> -->
+</section>
 <section class="content-section" id="ch5">
   <div class="section-inner">
     <div class="ch-header fade-in">
@@ -1671,6 +1755,11 @@ const secObs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => secObs.observe(s));
+</script>
+<script>
+function copyAgentPrompt(btn){var t=document.getElementById('agent-prompt').innerText;var done=function(){var o=btn.textContent;btn.textContent='הועתק ✓';setTimeout(function(){btn.textContent=o;},1800);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('agent-prompt'));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done();}catch(e){}}}
 </script>
 </body>
 </html>
